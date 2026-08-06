@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Johny & Sneha — Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --wine: #5c1a2b;
+    --wine-deep: #3a0f1c;
+    --wine-soft: #f4e4e6;
+    --gold: #c6963c;
+    --gold-light: #e8cf9c;
+    --cream: #fbf4e8;
+    --cream-deep: #f3e6d0;
+    --text-dark: #2a1512;
+    --text-mid: #6e4a44;
+    --text-soft: #a17d6b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── COVER ── */
+  #cover {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    background: radial-gradient(ellipse at 50% 30%, var(--wine) 0%, var(--wine-deep) 75%);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  #cover.open { opacity: 0; pointer-events: none; transform: scale(1.06); }
+
+  .cover-inner { text-align: center; padding: 2rem; color: var(--cream); }
+
+  .seal {
+    width: 92px; height: 92px; margin: 0 auto 2rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold-light);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .seal::before {
+    content: ""; position: absolute; inset: 8px;
+    border: 1px solid var(--gold-light); border-radius: 50%; opacity: 0.5;
+  }
+  .seal svg { width: 38px; height: 38px; stroke: var(--gold-light); fill: none; stroke-width: 1.3; }
+
+  .cover-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px; letter-spacing: 0.4em;
+    color: var(--gold-light); text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .cover-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    font-weight: 300; color: var(--cream);
+    line-height: 1.15;
+  }
+  .cover-amp {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-style: italic;
+    color: var(--gold-light); display: block; margin: 0.4rem 0;
+  }
+  .cover-date {
+    margin-top: 1.6rem;
+    font-size: 12px; letter-spacing: 0.3em;
+    color: var(--gold-light); text-transform: uppercase;
+    opacity: 0.9;
+  }
+  .cover-tap {
+    margin-top: 2.8rem;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 0.3em;
+    color: var(--cream); text-transform: uppercase;
+    opacity: 0.75;
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  .cover-tap svg { width: 16px; height: 16px; stroke: var(--gold-light); }
+  @keyframes pulse { 0%,100%{opacity:0.5;} 50%{opacity:0.95;} }
+
+  /* ── VINE PARTICLES ── */
+  .particles-bg { pointer-events: none; position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+  .particle {
+    position: absolute; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--gold-light); opacity: 0.35;
+    animation: drift linear infinite;
+  }
+  @keyframes drift {
+    0% { transform: translateY(-30px) translateX(0); opacity: 0; }
+    10% { opacity: 0.4; }
+    100% { transform: translateY(105vh) translateX(20px); opacity: 0; }
+  }
+
+  #content { position: relative; z-index: 10; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 5.5rem 1.5rem 4rem;
+    background: linear-gradient(180deg, var(--cream-deep) 0%, var(--cream) 60%);
+  }
+  .hero-verse {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+    font-style: italic; color: var(--wine);
+    max-width: 520px; line-height: 1.8;
+    margin-bottom: 0.6rem;
+  }
+  .hero-verse-ref {
+    font-size: 11px; letter-spacing: 0.3em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 3rem;
+  }
+  .hero-blessing {
+    font-size: 14px; color: var(--text-mid);
+    max-width: 500px; line-height: 1.9; margin-bottom: 3rem;
+    letter-spacing: 0.02em;
+  }
+  .divider {
+    display: flex; align-items: center; gap: 1.5rem;
+    width: 100%; max-width: 420px; margin: 0 auto 3.5rem;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--gold-light); }
+  .divider svg { width: 20px; height: 20px; stroke: var(--wine); fill: none; stroke-width: 1.4; }
+
+  .couple-block { text-align: center; }
+  .person-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 7vw, 4.4rem);
+    font-weight: 400; color: var(--wine-deep);
+    letter-spacing: 0.03em; line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  .amp-circle {
+    width: 66px; height: 66px; border-radius: 50%;
+    border: 1.3px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin: 2rem auto;
+  }
+  .amp-circle span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem; font-style: italic; color: var(--wine);
+  }
+
+  .photo-wrap { margin: 3.5rem auto 0; max-width: 380px; width: 100%; padding: 0 1.5rem; }
+  .photo-box {
+    aspect-ratio: 4/3; border-radius: 4px;
+    border: 1.5px dashed var(--gold);
+    background: var(--wine-soft);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px; color: var(--wine);
+  }
+  .photo-box svg { width: 38px; height: 38px; stroke: var(--gold); }
+  .photo-box p { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; }
+
+  /* ── SECTION ── */
+  section { padding: 5rem 1.5rem; }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400; text-align: center;
+    color: var(--wine-deep); margin-bottom: 0.5rem;
+  }
+  .section-sub {
+    text-align: center; font-size: 11px;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 3rem;
+  }
+
+  /* ── EVENT CARD ── */
+  .event-card {
+    max-width: 720px; margin: 0 auto;
+    background: white; border-radius: 4px;
+    border: 1px solid var(--gold-light);
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(92, 26, 43, 0.10);
+  }
+  .event-card-top {
+    background: linear-gradient(135deg, var(--wine) 0%, var(--wine-deep) 100%);
+    padding: 3rem 2rem 2.2rem; text-align: center;
+  }
+  .event-card-top .big-date {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7.5vw, 4.6rem);
+    font-weight: 600; color: var(--cream);
+    line-height: 1; margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+  .event-card-top .big-date span { color: var(--gold-light); }
+  .event-card-top .day-label {
+    font-size: 12px; letter-spacing: 0.35em;
+    text-transform: uppercase; color: var(--gold-light);
+    opacity: 0.9;
+  }
+
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .info-cell {
+    padding: 2.2rem 1.5rem; text-align: center;
+    border-right: 1px solid var(--gold-light);
+    border-bottom: 1px solid var(--gold-light);
+  }
+  .info-cell:last-child { border-right: none; }
+  .info-icon {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--wine-soft); margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .info-icon svg { width: 19px; height: 19px; stroke: var(--wine); fill:none; stroke-width: 1.5; }
+  .info-label {
+    font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .info-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--text-dark); line-height: 1.4;
+  }
+  .info-sub { font-size: 12px; color: var(--text-soft); margin-top: 4px; }
+
+  /* ── COUNTDOWN ── */
+  .countdown-wrap { text-align: center; padding: 3rem 1.5rem 2.5rem; border-bottom: 1px solid var(--gold-light); }
+  .countdown-label {
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--text-soft); margin-bottom: 2rem;
+  }
+  .countdown-grid { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .count-box { text-align: center; }
+  .count-num {
+    width: 70px; height: 70px; border-radius: 4px;
+    border: 1px solid var(--gold-light);
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 600; color: var(--wine-deep);
+    margin-bottom: 0.5rem;
+  }
+  .count-unit { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); }
+
+  /* ── RECEPTION NOTE ── */
+  .reception-box {
+    max-width: 520px; margin: 2.5rem auto 0;
+    background: var(--wine-soft); border-radius: 4px;
+    border: 1px solid var(--gold-light);
+    padding: 2rem; text-align: center;
+  }
+  .reception-box h3 {
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .reception-box p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; color: var(--wine-deep); line-height: 1.6;
+  }
+  .reception-time { margin-top: 0.75rem; font-size: 13px; color: var(--text-mid); letter-spacing: 0.1em; }
+
+  /* ── MAP ── */
+  .map-wrap { max-width: 720px; margin: 2.5rem auto 0; border-radius: 4px; overflow: hidden; border: 1px solid var(--gold-light); }
+  .map-wrap iframe { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 3.5rem 1.5rem;
+    background: var(--wine-deep); color: rgba(251,244,232,0.55);
+    font-size: 12px; letter-spacing: 0.1em;
+  }
+  footer .footer-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem; color: var(--cream); margin-bottom: 0.6rem;
+    font-weight: 300;
+  }
+  footer .footer-date { color: var(--gold-light); letter-spacing: 0.25em; font-size: 12px; }
+
+  .toast-divider {
+    display: flex; align-items: center; justify-content: center; gap: 1.2rem;
+    padding: 2rem 1.5rem;
+  }
+  .toast-divider .line { width: 60px; height: 1px; background: var(--gold-light); }
+  .toast-divider svg { width: 26px; height: 26px; stroke: var(--wine); fill: none; stroke-width: 1.3; }
+
+  @media (max-width: 600px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .info-cell { border-right: none; }
+  }
+
+  /* ── MUSIC PLAYER ── */
+  #music-player { position: fixed; bottom: 24px; right: 24px; z-index: 200; display: flex; align-items: center; gap: 10px; }
+  #music-btn {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--wine);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(92,26,43,0.4);
+    transition: transform 0.2s, background 0.2s;
+    flex-shrink: 0;
+  }
+  #music-btn:hover { transform: scale(1.1); background: var(--wine-deep); }
+  #music-btn svg { width: 22px; height: 22px; stroke: var(--cream); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #music-label {
+    background: white; border: 1px solid var(--gold-light);
+    border-radius: 30px; padding: 6px 14px;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--text-mid);
+    white-space: nowrap; box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    animation: fadeInRight 0.4s ease;
+  }
+  @keyframes fadeInRight { from{opacity:0;transform:translateX(10px);} to{opacity:1;transform:translateX(0);} }
+  #music-btn.playing { animation: spin-slow 4s linear infinite; }
+  @keyframes spin-slow { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+</style>
+</head>
+<body>
+
+<div class="particles-bg" id="particles"></div>
+
+<!-- COVER PAGE -->
+<div id="cover" onclick="openInvitation()">
+  <div class="cover-inner">
+    <div class="seal">
+      <svg viewBox="0 0 24 24">
+        <path d="M6 3v6a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V3"/>
+        <path d="M9 12v6"/>
+        <path d="M6 21h6"/>
+        <path d="M18 3c1.5 2 1.5 6 0 8-1 1-2 1-2 3v7"/>
+        <path d="M15 21h6"/>
+      </svg>
+    </div>
+    <p class="cover-label">Wedding Invitation</p>
+    <div class="cover-names">
+      Johny
+      <span class="cover-amp">&</span>
+      Sneha
+    </div>
+    <p class="cover-date">Monday · August 24, 2026</p>
+    <div class="cover-tap">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 11.5V7a2 2 0 1 1 4 0v4.5"/>
+        <path d="M11 7.5a2 2 0 1 1 4 0v2"/>
+        <path d="M15 9.5a2 2 0 1 1 4 0v4a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6v-1a2 2 0 0 1 4 0"/>
+      </svg>
+      Tap to Open
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="content">
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-verse">"So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate."</p>
+    <p class="hero-verse-ref">— Matthew 19:6</p>
+    <p class="hero-blessing">Joyfully inviting you to the celebration of our wedding, as we begin our new life together in the sight of God and surrounded by those we love.</p>
+
+    <div class="divider">
+      <span class="divider-line"></span>
+      <svg viewBox="0 0 24 24"><path d="M12 2v20M8 6l4-4 4 4M6 22h12"/></svg>
+      <span class="divider-line"></span>
+    </div>
+
+    <div class="couple-block">
+      <div class="person-name">Johny</div>
+    </div>
+
+    <div class="amp-circle"><span>&</span></div>
+
+    <div class="couple-block">
+      <div class="person-name">Sneha</div>
+    </div>
+
+    <!-- Couple Photo -->
+    <div class="photo-wrap">
+      <div class="photo-box">
+        <img src="./public/couple.jpeg" alt="Johny & Sneha" style="width:100%;border-radius:4px;border:1.5px solid var(--gold-light);">
+      </div>
+      <!-- To use your photo: replace the .photo-box div above with
+           <img src="./public/couple.jpg" alt="Johny & Sneha" style="width:100%;border-radius:4px;border:1.5px solid var(--gold-light);"> -->
+    </div>
+  </div>
+
+  <div class="toast-divider">
+    <span class="line"></span>
+    <svg viewBox="0 0 24 24"><path d="M8 2h4l-1 8a3 3 0 0 1-6 0z"/><path d="M9 10v9M6 19h6"/><path d="M20 5l-3 9a2.5 2.5 0 0 1-5 0"/><path d="M17 14v5M14.5 19h5"/></svg>
+    <span class="line"></span>
+  </div>
+
+  <!-- WEDDING SECTION -->
+  <section style="background: white;">
+    <h2 class="section-title">Wedding Ceremony</h2>
+    <p class="section-sub">Join us as we celebrate</p>
+
+    <div class="event-card">
+      <div class="event-card-top">
+        <div class="big-date">AUG <span>24</span></div>
+        <div class="day-label">Monday · 2026</div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-cell">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+          </div>
+          <div class="info-label">Date</div>
+          <div class="info-value">Monday, 24th Aug 2026</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <div class="info-label">Time</div>
+          <div class="info-value">11:30 AM</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 5-7 13-8 13S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="info-label">Church</div>
+          <div class="info-value">St Mary Magdalene Church</div>
+          <div class="info-sub">Pallithura</div>
+        </div>
+      </div>
+
+      <!-- Countdown -->
+      <div class="countdown-wrap">
+        <p class="countdown-label">Counting down to the big day</p>
+        <div class="countdown-grid">
+          <div class="count-box"><div class="count-num" id="cd-d">00</div><div class="count-unit">Days</div></div>
+          <div class="count-box"><div class="count-num" id="cd-h">00</div><div class="count-unit">Hours</div></div>
+          <div class="count-box"><div class="count-num" id="cd-m">00</div><div class="count-unit">Mins</div></div>
+          <div class="count-box"><div class="count-num" id="cd-s">00</div><div class="count-unit">Secs</div></div>
+        </div>
+      </div>
+
+      <!-- Reception -->
+      <div style="padding: 2.5rem 2rem 3rem;">
+        <div class="reception-box">
+          <h3>Reception</h3>
+          <p>Loyola Parish Hall,<br/>Pallithura</p>
+          <p class="reception-time">Party to follow after the ceremony</p>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div style="padding: 0 2rem 2.5rem;">
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps?q=St+Mary+Magdalene+Church+Pallithura&output=embed"
+            width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+        <div style="text-align:center;margin-top:1rem;">
+          <a href="https://www.google.com/maps/search/?api=1&query=St+Mary+Magdalene+Church+Pallithura" target="_blank"
+            style="display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--wine-deep);text-decoration:none;border:1.3px solid var(--wine);padding:10px 20px;border-radius:50px;transition:all 0.2s;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 5-7 13-8 13S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            Open in Google Maps
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="toast-divider">
+    <span class="line"></span>
+    <svg viewBox="0 0 24 24"><path d="M8 2h4l-1 8a3 3 0 0 1-6 0z"/><path d="M9 10v9M6 19h6"/><path d="M20 5l-3 9a2.5 2.5 0 0 1-5 0"/><path d="M17 14v5M14.5 19h5"/></svg>
+    <span class="line"></span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-names">Johny & Sneha</div>
+    <div class="footer-date">Monday · August 24, 2026 · 11:30 AM</div>
+    <p style="margin-top:1.5rem;">St Mary Magdalene Church · Pallithura</p>
+  </footer>
+
+</div>
+
+<!-- MUSIC PLAYER (add your own file at ./public/love-music.mp3 to enable) -->
+<audio id="bg-music" loop preload="auto">
+  <source src="./public/love-music.mp3" type="audio/mpeg"/>
+</audio>
+
+<div id="music-player">
+  <span id="music-label" style="display:none;">Wedding Music ♪</span>
+  <button id="music-btn" onclick="toggleMusic()" title="Play / Pause music" aria-label="Play or pause background music">
+    <svg id="icon-play" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    <svg id="icon-pause" viewBox="0 0 24 24" style="display:none;"><line x1="6" y1="4" x2="6" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/></svg>
+  </button>
+</div>
+
+<script>
+// Generate ambient gold particles
+(function(){
+  const wrap = document.getElementById('particles');
+  for(let i=0;i<16;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `left:${Math.random()*100}%;top:${-20+Math.random()*-80}px;animation-duration:${7+Math.random()*9}s;animation-delay:${Math.random()*8}s;opacity:${0.2+Math.random()*0.3};`;
+    wrap.appendChild(p);
+  }
+})();
+
+function openInvitation(){
+  document.getElementById('cover').classList.add('open');
+  setTimeout(()=>{ document.getElementById('cover').style.display='none'; }, 950);
+  const audio = document.getElementById('bg-music');
+  audio.volume = 0.35;
+  audio.play().then(()=>{
+    document.getElementById('music-btn').classList.add('playing');
+    document.getElementById('icon-play').style.display = 'none';
+    document.getElementById('icon-pause').style.display = '';
+    const label = document.getElementById('music-label');
+    label.style.display = 'block';
+    setTimeout(()=>{ label.style.display='none'; }, 4000);
+  }).catch(()=>{});
+}
+
+function toggleMusic(){
+  const audio = document.getElementById('bg-music');
+  const btn = document.getElementById('music-btn');
+  const label = document.getElementById('music-label');
+  if(audio.paused){
+    audio.volume = 0.35;
+    audio.play();
+    btn.classList.add('playing');
+    document.getElementById('icon-play').style.display = 'none';
+    document.getElementById('icon-pause').style.display = '';
+    label.style.display = 'block';
+    setTimeout(()=>{ label.style.display='none'; }, 3500);
+  } else {
+    audio.pause();
+    btn.classList.remove('playing');
+    document.getElementById('icon-play').style.display = '';
+    document.getElementById('icon-pause').style.display = 'none';
+    label.style.display = 'none';
+  }
+}
+
+// Wedding countdown — Aug 24, 2026 at 11:30 AM IST
+function updateCountdown(){
+  const target = new Date('2026-08-24T11:30:00+05:30');
+  const now = new Date();
+  const diff = target - now;
+  if(diff <= 0){
+    ['cd-d','cd-h','cd-m','cd-s'].forEach(id=>document.getElementById(id).textContent='00');
+    return;
+  }
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
