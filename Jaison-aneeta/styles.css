@@ -1,0 +1,1187 @@
+:root {
+  --pink: #e8a0b4;
+  --pink-light: #f7e1ea;
+  --pink-pale: #fdf5f8;
+  --ivory: #faf6f0;
+  --gold: #c9a96e;
+  --gold-light: #e8d5b0;
+  --text-dark: #2d1a24;
+  --text-mid: #6b4a58;
+  --text-soft: #a07888;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  background-color: var(--ivory);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+body.cover-locked {
+  overflow: hidden;
+}
+
+/* ── COVER ── */
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: linear-gradient(135deg, #f9e8f0 0%, #fdf5f8 50%, #f9e8f0 100%);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#cover.open {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.05);
+}
+
+.cover-inner {
+  text-align: center;
+  padding: 2rem;
+  max-width: 680px;
+}
+
+.cover-rings {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 2rem;
+  position: relative;
+}
+
+.ring {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  position: absolute;
+  top: 18px;
+}
+
+.ring1 {
+  left: 0;
+}
+
+.ring2 {
+  left: 30px;
+  background: transparent;
+}
+
+.cover-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.cover-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  font-weight: 300;
+  color: var(--text-dark);
+  line-height: 1.15;
+}
+
+.cover-amp {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-style: italic;
+  color: var(--gold);
+  display: block;
+  margin: 0.3rem 0;
+}
+
+.cover-nickname {
+  display: block;
+  font-size: 0.62em;
+  font-style: italic;
+  color: var(--text-mid);
+  margin-top: 0.25rem;
+}
+
+.cover-date {
+  margin-top: 1.5rem;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  color: var(--text-mid);
+  text-transform: uppercase;
+}
+
+.cover-tap {
+  margin-top: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.cover-tap svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--gold);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.cover-brand {
+  margin-top: 2rem;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.cover-brand span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--gold);
+}
+
+/* ── PETALS BG ── */
+.petals-bg {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  width: 12px;
+  height: 18px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--pink-light);
+  opacity: 0.5;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ── CONTENT ── */
+#content {
+  position: relative;
+  z-index: 10;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5rem 1.5rem 4rem;
+  background: linear-gradient(180deg, #fdf5f8 0%, var(--ivory) 100%);
+}
+
+.hero-verse {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-style: italic;
+  color: var(--text-soft);
+  max-width: 480px;
+  line-height: 1.8;
+  margin-bottom: 0.5rem;
+}
+
+.hero-verse-ref {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2.75rem;
+}
+
+.hero-blessing {
+  font-size: 14px;
+  color: var(--text-mid);
+  max-width: 520px;
+  line-height: 1.9;
+  margin-bottom: 2.75rem;
+  letter-spacing: 0.02em;
+}
+
+.couple-block {
+  text-align: center;
+}
+
+.person-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 6vw, 3.8rem);
+  font-weight: 400;
+  color: var(--text-dark);
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+
+.person-info {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.8;
+}
+
+.person-info strong {
+  color: var(--gold);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  display: block;
+}
+
+.amp-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 1.5px solid var(--pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2rem auto;
+}
+
+.amp-circle span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* ── COUPLE PHOTO ── */
+.photo-wrap {
+  margin: 3.25rem auto 0;
+  max-width: 460px;
+  width: 100%;
+  padding: 0 1.5rem;
+}
+
+.photo-frame {
+  padding: 10px;
+  background: white;
+  border-radius: 24px;
+  border: 1.5px solid var(--pink-light);
+  box-shadow: 0 14px 44px rgba(200, 100, 140, 0.14);
+}
+
+.couple-photo {
+  width: 100%;
+  display: block;
+  border-radius: 16px;
+}
+
+.photo-caption {
+  margin-top: 0.75rem;
+  margin-bottom: 0.2rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text-mid);
+  letter-spacing: 0.06em;
+}
+
+.hero-nav {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.hero-nav a {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: white;
+  border: 1px solid var(--pink-light);
+  transition: all 0.2s ease;
+}
+
+.hero-nav a:hover {
+  border-color: var(--gold);
+  color: var(--text-dark);
+  background: var(--pink-pale);
+}
+
+/* ── SECTION ── */
+section {
+  padding: 5rem 1.5rem;
+}
+
+.section-white {
+  background: white;
+}
+
+.section-gold {
+  background: #fdf8ef;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  text-align: center;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+}
+
+.section-sub {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 3rem;
+}
+
+/* ── WEDDING CARD ── */
+.wedding-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 28px;
+  border: 1.5px solid var(--pink-light);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(200, 100, 140, 0.08);
+}
+
+.wedding-card-top {
+  background: linear-gradient(135deg, #fdf0f5 0%, #fff8f0 100%);
+  padding: 3rem 2rem 2rem;
+  text-align: center;
+  border-bottom: 1px solid var(--pink-light);
+}
+
+.ceremony-badge {
+  display: inline-block;
+  background: var(--pink-light);
+  color: var(--text-mid);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 30px;
+  margin-bottom: 1.5rem;
+}
+
+.wedding-card-top .big-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 300;
+  color: var(--text-dark);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.wedding-card-top .big-date span {
+  color: var(--pink);
+}
+
+.wedding-card-top .day-label {
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+/* ── ENGAGEMENT / RECEPTION GOLD CARD ── */
+.engagement-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 28px;
+  border: 1.5px solid var(--gold-light);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(201, 169, 110, 0.1);
+}
+
+.engagement-card-top {
+  background: linear-gradient(135deg, #fdf8ef 0%, #fffdf5 100%);
+  padding: 3rem 2rem 2rem;
+  text-align: center;
+  border-bottom: 1px solid var(--gold-light);
+}
+
+.engagement-badge {
+  display: inline-block;
+  background: var(--gold-light);
+  color: #7a5a1a;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 30px;
+  margin-bottom: 1.5rem;
+}
+
+.engagement-card-top .big-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 300;
+  color: var(--text-dark);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.engagement-card-top .big-date span {
+  color: var(--gold);
+}
+
+.engagement-card-top .day-label {
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+/* ── INFO GRID ── */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0;
+}
+
+.info-cell {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border-right: 1px solid var(--pink-light);
+  border-bottom: 1px solid var(--pink-light);
+}
+
+.info-cell.gold-border {
+  border-right-color: var(--gold-light);
+  border-bottom-color: var(--gold-light);
+}
+
+.info-cell:last-child {
+  border-right: none;
+}
+
+.info-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--pink-pale);
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-icon.gold-icon {
+  background: #fdf8ef;
+}
+
+.info-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--pink);
+}
+
+.info-icon.gold-icon svg {
+  stroke: var(--gold);
+}
+
+.info-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.info-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+.info-sub {
+  font-size: 12px;
+  color: var(--text-soft);
+  margin-top: 4px;
+}
+
+/* ── COUNTDOWN ── */
+.countdown-wrap {
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+
+.countdown-label {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 2rem;
+}
+
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.count-box {
+  text-align: center;
+}
+
+.count-num {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  border: 1.5px solid var(--pink-light);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+}
+
+.count-unit {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ── RECEPTION BOX ── */
+.reception-wrap {
+  padding: 2rem 2rem 0;
+}
+
+.reception-box {
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--pink-pale);
+  border-radius: 20px;
+  border: 1px solid var(--pink-light);
+  padding: 2rem;
+  text-align: center;
+}
+
+.reception-box.gold-box {
+  background: #fdf8ef;
+  border-color: var(--gold-light);
+}
+
+.reception-box h3 {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.reception-box p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.reception-time {
+  margin-top: 0.75rem;
+  font-family: 'Jost', sans-serif !important;
+  font-size: 13px !important;
+  color: var(--text-mid) !important;
+  letter-spacing: 0.1em;
+}
+
+/* ── MAP ── */
+.card-map-section {
+  padding: 0 2rem 2.5rem;
+}
+
+.map-wrap {
+  max-width: 720px;
+  margin: 2rem auto 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid var(--pink-light);
+}
+
+.gold-map-wrap {
+  border-color: var(--gold-light);
+}
+
+.map-wrap iframe {
+  display: block;
+}
+
+.map-btn-wrap {
+  text-align: center;
+  margin-top: 1.15rem;
+}
+
+.map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  text-decoration: none;
+  border: 1.5px solid var(--pink);
+  padding: 10px 20px;
+  border-radius: 50px;
+  transition: all 0.2s;
+}
+
+.map-btn:hover {
+  background: var(--pink-pale);
+}
+
+.gold-map-btn {
+  border-color: var(--gold);
+}
+
+.gold-map-btn:hover {
+  background: #fdf8ef;
+}
+
+/* ── WISHES & RSVP CARD ── */
+.wishes-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--pink-pale);
+  border-radius: 28px;
+  border: 1.5px solid var(--pink-light);
+  padding: 2.5rem 2rem;
+  box-shadow: 0 18px 50px rgba(200, 100, 140, 0.07);
+}
+
+.wishes-form {
+  background: white;
+  border-radius: 20px;
+  border: 1px solid var(--pink-light);
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--pink-light);
+  background: var(--ivory);
+  color: var(--text-dark);
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--pink);
+  background: white;
+}
+
+.wishes-wall {
+  background: white;
+  border-radius: 20px;
+  border: 1px solid var(--pink-light);
+  padding: 1.5rem;
+}
+
+.wishes-wall-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--pink-light);
+}
+
+.wishes-badge {
+  background: var(--pink-pale);
+  color: var(--text-mid);
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.12em;
+}
+
+.wishes-list {
+  display: grid;
+  gap: 0.85rem;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.wish-item {
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  background: var(--ivory);
+  border: 1px solid var(--pink-light);
+}
+
+.wish-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.wish-author {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.wish-tag {
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+.wish-msg {
+  font-size: 13.5px;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+/* ── SAVE THE DATE / CONTACT CARD ── */
+.contact-section {
+  background: var(--pink-pale);
+}
+
+.contact-card {
+  max-width: 580px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 24px;
+  border: 1.5px solid var(--pink-light);
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.contact-card h3 {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.contact-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  color: var(--text-dark);
+  margin-bottom: 0.6rem;
+}
+
+.contact-note {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.8;
+}
+
+.guest-notes-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+
+.guest-note-chip {
+  padding: 0.75rem 0.6rem;
+  border-radius: 14px;
+  background: var(--ivory);
+  border: 1px solid var(--gold-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.guest-note-chip span {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.guest-note-chip strong {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.contact-divider {
+  height: 1px;
+  background: var(--pink-light);
+  margin: 1.5rem 0;
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.action-pill {
+  border: 1.5px solid var(--pink);
+  background: var(--pink);
+  color: white;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 11px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-pill:hover {
+  background: #d9809a;
+  border-color: #d9809a;
+}
+
+.action-pill-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.action-pill-gold:hover {
+  background: #b59254;
+  border-color: #b59254;
+}
+
+.action-pill-outline {
+  background: transparent;
+  color: var(--text-dark);
+}
+
+.action-pill-outline:hover {
+  background: var(--pink-pale);
+  border-color: var(--pink);
+}
+
+.action-status {
+  margin-top: 0.9rem;
+  min-height: 1.2rem;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--text-mid);
+  text-align: center;
+}
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 3rem 1.5rem 4.5rem;
+  background: var(--text-dark);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+footer .footer-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: white;
+  margin-bottom: 0.5rem;
+  font-weight: 300;
+}
+
+footer .footer-date {
+  color: var(--gold);
+  letter-spacing: 0.25em;
+  font-size: 12px;
+}
+
+.footer-venues {
+  margin-top: 1.15rem;
+}
+
+.footer-music {
+  margin-top: 0.5rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.footer-actions {
+  margin-top: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-link-btn {
+  background: none;
+  border: none;
+  color: var(--gold-light);
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.footer-link-btn:hover {
+  color: white;
+}
+
+.brand-signature {
+  margin: 2rem auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.brand-divider {
+  width: 140px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.55), transparent);
+  margin-bottom: 1rem;
+}
+
+.brand-seal {
+  width: 44px;
+  height: 44px;
+  color: var(--gold);
+  margin-bottom: 0.2rem;
+}
+
+.brand-seal svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.brand-kicker {
+  font-size: 9.5px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(232, 213, 176, 0.68);
+}
+
+.brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--gold-light);
+}
+
+/* ── BORDER DECORATIONS ── */
+.floral-border {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 22px;
+  color: var(--pink-light);
+  letter-spacing: 0.5em;
+}
+
+/* ── MUSIC PLAYER ── */
+#music-player {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#music-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--pink);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(232, 160, 180, 0.5);
+  transition: transform 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+
+#music-btn:hover {
+  transform: scale(1.1);
+  background: #d9809a;
+}
+
+#music-btn svg {
+  width: 22px;
+  height: 22px;
+  stroke: white;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#music-label {
+  background: white;
+  border: 1px solid var(--pink-light);
+  border-radius: 30px;
+  padding: 6px 14px;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--text-mid);
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  animation: fadeInRight 0.4s ease;
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+#music-btn.playing {
+  animation: spin-slow 4s linear infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .info-grid,
+  .form-row,
+  .guest-notes-row {
+    grid-template-columns: 1fr;
+  }
+
+  .info-cell {
+    border-right: none;
+  }
+
+  .card-map-section,
+  .reception-wrap {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .wishes-card {
+    padding: 1.5rem 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .petal,
+  .cover-tap,
+  #music-btn.playing {
+    animation: none;
+  }
+}
